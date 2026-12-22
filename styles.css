@@ -1,0 +1,170 @@
+@font-face {
+  font-family: Allura;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/allura400.woff2) format("woff2");
+}
+@font-face {
+  font-family: Caveat;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/caveat400.woff2) format("woff2");
+}
+@font-face {
+  font-family: Comfortaa;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/comfortaa400.woff2) format("woff2");
+}
+
+:root {
+  --bg: #faf9f5;
+  --ink: #141413;
+  --muted: #595854;
+  --link: #0072bb;
+  --paper: #795780;
+  --accent: #a64b16;
+  --circle: black;
+  --surface: #f1efe7;
+  --line: #1817101c;
+  --header: 70px;
+  scroll-padding-top: calc(var(--header) + 24px);
+  scroll-behavior: smooth;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #191918;
+  --ink: #f5f3ee;
+  --muted: #c5c3bf;
+  --link: #80caff;
+  --paper: #deb3e6;
+  --accent: #ffc090;
+  --circle: #f6f5f0;
+  --surface: #302f2c;
+  --line: #ffffff20;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 400 16px/1.6 Comfortaa, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+h1,h2,h3,p,ul { margin: 0; }
+.signature { font: 400 39px/1.02 Allura, Caveat, cursive; }
+h1,h2 { font: 400 34px/1.17 Caveat, cursive; }
+h1 { font-size: clamp(40px, 11vw, 52px); margin-bottom: 20px; }
+h2 { margin-bottom: 20px; }
+a { color: var(--link); text-decoration: none; text-underline-offset: .15em; }
+a:hover, h2 a { text-decoration: underline; text-decoration-thickness: 1px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+svg { display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding: 0 30px;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+}
+header.scrolled { border-color: var(--line); }
+header a { color: inherit; }
+header a:hover, nav [aria-current] { color: var(--link); text-decoration: none; }
+nav, nav a { display: flex; align-items: center; gap: 22px; }
+nav a { gap: 5px; padding: 6px 0; }
+main, footer { width: min(740px, 100% - 40px); margin: 0 auto; }
+main { padding: 62px 0 76px; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 22px 0 40px;
+  color: var(--muted);
+  font-size: .84rem;
+}
+section + section { margin-top: 76px; }
+#bio p + p { margin-top: 16px; }
+#bio strong { font-weight: 700; }
+.socials { margin: 34px auto 12px; display: flex; justify-content: center; gap: 24px; }
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--circle);
+  color: var(--bg);
+  border-radius: 50%;
+  font-size: 32px;
+  transition: transform .15s, background .15s;
+}
+.socials a:is(:hover,:focus-visible) { transform: translateY(-3px); background: var(--link); }
+#social-label { text-align: center; font-weight: 600; }
+article + article { margin-top: 26px; }
+h3 { font-size: 1.03rem; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+h3 a { color: var(--paper); }
+.authors, .note { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.authors strong { color: var(--ink); white-space: nowrap; }
+sup { line-height: 0; }
+.venue { margin-top: 5px; font-size: .87rem; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
+.venue span { font-weight: 700; }
+.venue strong { color: var(--accent); }
+.code, .inline-link { line-height: 1.45; display: inline-block; padding: 0 8px; font-size: .86rem; border: 1px solid; border-radius: 5px; }
+.code[aria-disabled="true"] { cursor: not-allowed; opacity: .7; text-decoration: none; }
+.code[href]:hover, .inline-link:hover { background: var(--link); color: var(--bg); text-decoration: none; }
+#publications h2 { margin-bottom: 6px; }
+.note { margin-bottom: 20px; }
+ul { padding: 0; list-style: none; }
+li + li { margin-top: 15px; }
+.muted { font-size: .9em; color: var(--muted); }
+.cohort-details { color: #727272; }
+:root[data-theme=dark] .cohort-details { color: #bdbdbd; }
+.timeline li { display: grid; grid-template-columns: 176px 1fr; gap: 16px; }
+.timeline span { font-size: .87rem; padding-top: 2px; }
+.themes:not([hidden]) {
+  display: flex;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: 0 2px 13px #17160325;
+}
+.themes button { height: 28px; width: 28px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
+.themes [aria-pressed=true] { color: var(--bg); background: var(--ink); }
+dialog { max-width: min(380px,90vw); border: none; border-radius: 16px; padding: 22px; background: var(--bg); color: var(--ink); }
+dialog::backdrop { background: #0008; }
+dialog img { display: block; max-width: 100%; max-height: 65vh; margin: auto; object-fit: contain; }
+dialog h2 { margin-bottom: 12px; }
+dialog button { float: right; font-size: 26px; width: 40px; }
+@media (max-width: 930px) {
+  .themes:not([hidden]) { position: fixed; top: 18px; bottom: auto; z-index: 3; right: 18px; }
+  header { padding-right: 110px; }
+}
+@media (max-width: 760px) {
+  :root { --header: 108px; }
+  header { flex-direction: column; align-items: start; justify-content: center; padding: 0 20px; gap: 10px; }
+  .themes:not([hidden]) { top: 14px; }
+  nav { width: 100%; justify-content: space-between; gap: 4px; font-size: min(3.6vw, 15px); }
+  nav svg { display: none; }
+  main { padding: 32px 0 54px; }
+  footer { flex-direction: column; padding: 18px 0 28px; }
+  section + section { margin-top: 54px; }
+  .socials { gap: 18px; }
+  .socials a { width: 49px; height: 49px; font-size: 28px; }
+  .timeline li { display: block; }
+  .timeline span { display: block; color: var(--muted); margin-bottom: 4px; }
+  h2 { font-size: clamp(27px,8vw,34px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  .socials a { transition: none; }
+}
